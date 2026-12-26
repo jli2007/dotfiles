@@ -24,13 +24,14 @@ link(){
   if [ -e "$dst" ]; then warn "$dst exists and is NOT a symlink - leaving it alone"; return; fi
   ln -sfn "$src" "$dst"; ok "linked $dst"
 }
-link ".config/tmux"          "$CONFIG/tmux"
-link ".config/ghostty"       "$CONFIG/ghostty"
-link ".config/nvim"          "$CONFIG/nvim"
-link ".config/starship.toml" "$CONFIG/starship.toml"
+for path in "$DOTFILES"/.config/*; do
+  name="$(basename "$path")"
+  link ".config/$name" "$CONFIG/$name"
+done
 
 echo
 echo "agent config"
+mkdir -p "$HOME/.codex"
 link "AGENTS.md" "$HOME/.codex/AGENTS.md"
 if [ ! -e "$HOME/.claude/CLAUDE.md" ]; then
   mkdir -p "$HOME/.claude"
@@ -61,9 +62,17 @@ fi
 echo
 echo "packages"
 if command -v brew >/dev/null; then
-  for f in tmux jq zsh-autosuggestions zsh-syntax-highlighting; do
-    brew list --formula "$f" >/dev/null 2>&1 && skip "$f" || { brew install "$f" && ok "$f"; }
+  for f in tmux jq zsh-autosuggestions zsh-syntax-highlighting neovim fastfetch; do
+    # Also skip tools installed without brew. neovim's command is nvim.
+    if brew list --formula "$f" >/dev/null 2>&1 || command -v "${f/neovim/nvim}" >/dev/null; then
+      skip "$f"
+    else
+      brew install "$f" && ok "$f"
+    fi
   done
+  if [ -d /Applications/Ghostty.app ]; then skip "ghostty"; else
+    brew install --cask ghostty && ok "ghostty"
+  fi
   brew list --cask font-jetbrains-mono-nerd-font >/dev/null 2>&1 \
     && skip "nerd font" || brew install --cask font-jetbrains-mono-nerd-font
 else

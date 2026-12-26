@@ -36,6 +36,8 @@ unset _zsh_autosuggest
 
 alias ..='cd ..'
 alias ff='fastfetch'
+# also wipes tmux scroll history
+alias clear='command clear; printf "\e[3J"'
 alias copyall='tmux capture-pane -pJ -S - | pbcopy'
 # copies the last command and its output
 copy() {
