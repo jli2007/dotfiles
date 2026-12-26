@@ -21,7 +21,7 @@ see `changelog.txt` for every setting that differs from a default.
 
 ### tmux
 
-prefix is `ctrl+b`.
+prefix is `ctrl+space`.
 
 - `tmux` new session, `tmux a` attach, `tmux ls` list
 - `prefix d` detach, session keeps running
@@ -37,30 +37,40 @@ prefix is `ctrl+b`.
 
 ### nvim
 
-leader is space. press it and wait, which-key lists the rest.
+**basics**
 
-- `<leader>f` find files
-- `<leader>s` grep project
-- `<leader>b` buffers
-- `<leader>/` search current file
-- `<leader>e` file browser
-- `<leader>g` git
-- `<leader>w` write
-- `gd` goto definition
+- `i` start typing, `esc` stop typing
+- `ctrl+z` undo, `ctrl+y` redo
+- `o` new line below, `dd` delete line
+- `ctrl+a` then `y` copy the whole file
+- `:w` save, `:wq` save and quit, `:q!` quit without saving
+
+**shortcuts** (press `esc` first, or press `space` and wait to see them all)
+
+- `space f` open a file by name
+- `space s` search text in all files
+- `space /` search in this file
+- `space b` switch between open files
+- `space e` browse folders
+- `space g` git
+- `space w` save
 - `ctrl+h j k l` move between splits
-- `esc` clear search highlight
 
-first launch clones plugins, needs network once.
+first launch downloads plugins, needs internet once.
 
 ### shell
 
-- `ctrl+r` fuzzy history
-- `ctrl+t` fuzzy file picker
-- `alt+c` fuzzy cd
+- `copy` copy the last command and its output
+- `copyall` copy everything in the pane
+- `ff` system info
+- `ctrl+r` search past commands
+- `ctrl+t` search for a file
+- `alt+c` search for a folder and cd into it
 - `ctrl+f` accept the grey suggestion
 
 ### reverting
 
-- shell — delete the `>>> dotfiles >>>` block in `~/.zshrc`
-- one tool — `rm ~/.config/<tool>`, it falls back to stock defaults
-- backups — `~/.zshrc.backup-*`, `~/.claude/settings.json.backup-*`
+- one file: `git restore <file>` drops uncommitted changes, `git log -p <file>` shows old versions
+- shell: delete the `>>> dotfiles >>>` block in `~/.zshrc`
+- one tool: `rm ~/.config/<tool>`, it falls back to stock defaults
+- backups: `~/.zshrc.backup-*`, `~/.claude/settings.json.backup-*`

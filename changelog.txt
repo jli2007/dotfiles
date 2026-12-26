@@ -3,6 +3,24 @@ What these configs change, relative to each tool's stock defaults.
 Anything not listed here is left at its default.
 
 ═══════════════════════════════════════════════════════════════
+2026-12-26   new prefix, copy commands, nvim undo/redo
+═══════════════════════════════════════════════════════════════
+
+TMUX            .config/tmux/tmux.conf
+  prefix              ctrl+space   was ctrl+b
+
+GHOSTTY         .config/ghostty/config
+  background-opacity  0.99         was 0.85
+
+ZSH             zsh/dotfiles.zsh
+  added   copy        copies the last command and its output
+  added   copyall     copies everything in the pane
+
+NVIM            .config/nvim/lua/keys.lua
+  added   ctrl+z      undo
+  added   ctrl+y      redo
+
+═══════════════════════════════════════════════════════════════
 2026-10-19   initial setup
 ═══════════════════════════════════════════════════════════════
 
