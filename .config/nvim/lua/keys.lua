@@ -3,6 +3,8 @@ local map = vim.keymap.set
 map('n', '<leader>w', '<cmd>write<cr>', { desc = 'Write' })
 map('n', '<Esc>', '<cmd>nohlsearch<cr>', { desc = 'Clear search highlight' })
 map('n', '<C-a>', 'ggVG', { desc = 'Select all' })
+map({ 'n', 'i' }, '<C-z>', '<cmd>undo<cr>', { desc = 'Undo' })
+map({ 'n', 'i' }, '<C-y>', '<cmd>redo<cr>', { desc = 'Redo' })
 
 -- Pasting over a visual selection keeps your clipboard intact
 -- instead of replacing it with whatever you just overwrote.

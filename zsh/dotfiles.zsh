@@ -36,6 +36,14 @@ unset _zsh_autosuggest
 
 alias ..='cd ..'
 alias ff='fastfetch'
+alias copyall='tmux capture-pane -pJ -S - | pbcopy'
+# copies the last command and its output
+copy() {
+  tmux capture-pane -pJ -S - | awk '
+    { l[NR]=$0 } /^❯/ { p[++n]=NR }
+    END { for (i=n-1; i>0; i--) if (l[p[i]] ~ /^❯ +[^ ]/) {
+      for (j=p[i]; j<p[i+1]-1; j++) print l[j]; exit } }' | pbcopy
+}
 
 # ── ghostty only ─────────────────────────────────────────────
 if (( _IN_GHOSTTY )); then
