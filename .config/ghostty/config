@@ -34,3 +34,6 @@ window-save-state = always
 
 # cmd+space sends ctrl+space, the tmux prefix
 keybind = cmd+space=text:\x00
+
+# shift+enter sends option+enter, a new line in claude code
+keybind = shift+enter=text:\x1b\r

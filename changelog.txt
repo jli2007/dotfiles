@@ -3,7 +3,7 @@ What these configs change, relative to each tool's stock defaults.
 Anything not listed here is left at its default.
 
 ═══════════════════════════════════════════════════════════════
-2026-12-27   cmd+space prefix, centered prompt, clear wipes scrollback
+2026-12-27   cmd+space prefix, shift+enter new line, clear wipes scrollback
 ═══════════════════════════════════════════════════════════════
 
 TMUX            .config/tmux/tmux.conf
@@ -11,6 +11,7 @@ TMUX            .config/tmux/tmux.conf
 
 GHOSTTY         .config/ghostty/config
   added   cmd+space   sends ctrl+space, the tmux prefix
+  added   shift+enter sends option+enter, a new line in claude code
 
 ZSH             zsh/dotfiles.zsh
   changed clear       also wipes tmux scroll history
