@@ -3,6 +3,23 @@ What these configs change, relative to each tool's stock defaults.
 Anything not listed here is left at its default.
 
 ═══════════════════════════════════════════════════════════════
+2026-12-27   cmd+space prefix, centered prompt, clear wipes scrollback
+═══════════════════════════════════════════════════════════════
+
+TMUX            .config/tmux/tmux.conf
+  message-style       centered, half width   was full width on the left
+
+GHOSTTY         .config/ghostty/config
+  added   cmd+space   sends ctrl+space, the tmux prefix
+
+ZSH             zsh/dotfiles.zsh
+  changed clear       also wipes tmux scroll history
+
+INSTALL         install.sh
+  links everything in .config, so fastfetch is included now
+  installs neovim, fastfetch and ghostty if missing
+
+═══════════════════════════════════════════════════════════════
 2026-12-26   new prefix, copy commands, nvim undo/redo
 ═══════════════════════════════════════════════════════════════
 

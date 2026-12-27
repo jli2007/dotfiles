@@ -21,7 +21,7 @@ see `changelog.txt` for every setting that differs from a default.
 
 ### tmux
 
-prefix is `ctrl+space`.
+prefix is `ctrl+space` (or `cmd+space` in ghostty).
 
 - `tmux` new session, `tmux a` attach, `tmux ls` list
 - `prefix d` detach, session keeps running

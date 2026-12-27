@@ -31,3 +31,6 @@ macos-option-as-alt = true
 
 mouse-hide-while-typing = true
 window-save-state = always
+
+# cmd+space sends ctrl+space, the tmux prefix
+keybind = cmd+space=text:\x00
